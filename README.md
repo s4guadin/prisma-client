@@ -28,6 +28,8 @@ Ou qualquer outro servidor estático (`python -m http.server`, `npx serve`, exte
 index.html            # marcação completa + SVGs inline (logo, mapa, ícones)
 assets/css/styles.css # design system, cena animada, painéis, responsivo
 assets/js/main.js     # navegação horizontal, interações e easter eggs
+assets/img/prisma-logo.png  # logo completa do hero (PNG transparente)
+assets/img/prisma-mark.png  # marca do prisma usada no favicon
 assets/img/og-cover.svg
 tools/serve.ps1       # servidor estático simples (HttpListener) para testes
 preview/              # capturas: prisma-home.png e prisma-download.png
@@ -56,6 +58,7 @@ no mobile ela vira rolagem vertical normal:
 | O que | Onde |
 | --- | --- |
 | Cores/raio/glow | variáveis em `:root` no topo de `styles.css` (`--violet`, `--red`, `--rose`…) |
+| Logo do hero / favicon | `assets/img/prisma-logo.png` e `assets/img/prisma-mark.png` |
 | Textos das seções | painéis em `index.html` (`<section class="panel …">`) |
 | Números de FPS/lag | medidor no card de Performance em `index.html` |
 | Build/requisitos de download | card de Download em `index.html` (`.platform`) |

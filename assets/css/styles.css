@@ -615,54 +615,25 @@ button {
   filter: drop-shadow(0 30px 50px rgba(90, 20, 30, 0.35));
 }
 
-.logo__prism {
-  width: clamp(72px, 10vw, 150px);
+.logo--image {
+  position: relative;
+  filter: drop-shadow(0 24px 44px rgba(40, 6, 16, 0.45));
+}
+
+.logo--image::before {
+  position: absolute;
+  inset: -2% -10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(8, 4, 16, 0.6), rgba(8, 4, 16, 0.28) 58%, rgba(8, 4, 16, 0) 80%);
+  content: "";
+  pointer-events: none;
+}
+
+.logo__img {
+  position: relative;
+  display: block;
+  width: clamp(240px, 40vh, 440px);
   height: auto;
-  overflow: visible;
-  fill: var(--violet);
-  transform: rotate(-9deg);
-  animation: logoFloat 7s ease-in-out infinite;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
-}
-
-.logo__prism use { fill: url(#prismGrad); stroke: #3b0764; stroke-width: 5; stroke-linejoin: round; }
-
-@keyframes logoFloat {
-  0%, 100% { transform: rotate(-9deg) translateY(0); }
-  50% { transform: rotate(-7deg) translateY(-10px); }
-}
-
-.logo__word {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 0.78;
-}
-
-.logo__prisma {
-  font-family: var(--font-display);
-  font-size: clamp(76px, 11.5vw, 168px);
-  font-style: italic;
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  color: #c084fc;
-  background: linear-gradient(180deg, #e9d5ff 0%, #c084fc 48%, #ff3b5c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1px rgba(110, 20, 35, 0.16);
-  filter: drop-shadow(0 5px 0 #3b0764) drop-shadow(0 14px 20px rgba(80, 10, 20, 0.32));
-}
-
-.logo__client {
-  margin-left: auto;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: clamp(24px, 3.2vw, 46px);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: lowercase;
-  text-shadow: 0 3px 0 #4c1d95, 0 8px 18px rgba(0, 0, 0, 0.35);
 }
 
 .hero__tagline {
@@ -1232,9 +1203,7 @@ body.entities-off .hint kbd { color: rgba(255, 255, 255, 0.3); }
 
   .hero { padding-top: 4vh; }
   .download__btn strong { font-size: 0.9rem; }
-  .logo__prisma { font-size: clamp(50px, 15.5vw, 120px); }
-  .logo__prism { width: clamp(44px, 12vw, 100px); }
-  .logo__client { font-size: clamp(22px, 5.4vw, 34px); }
+  .logo__img { width: clamp(220px, 58vw, 340px); }
 
   .meter__value { font-size: 46px; }
   .meter__bar { max-width: 320px; }
