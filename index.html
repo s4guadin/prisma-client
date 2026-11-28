@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="theme-color" content="#a855f7" />
+  <title>Prisma Client — Advanced DDNet Client</title>
+  <meta name="description" content="Prisma Client is a powerful DDNet client with Fast Practice, media in chat, native voice, HUD editor and 300+ settings. Free forever, no cheat features." />
+  <meta property="og:title" content="Prisma Client — Advanced DDNet Client" />
+  <meta property="og:description" content="Fast Practice, media in chat, native voice, HUD editor and 300+ settings. Free forever, no cheat features." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/og-cover.svg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e9d5ff'/%3E%3Cstop offset='.45' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ff3b5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M46 8 84 78H8Z' fill='url(%23g)' stroke='%232e1065' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M46 8v70' stroke='%23ffffff' stroke-opacity='.3' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Montserrat+Alternates:ital,wght@0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <noscript>
+    <style>
+      .loader { display: none !important; }
+      body.is-loading { overflow: auto; }
+      .stage { position: relative; inset: auto; display: block; overflow: visible; }
+      .track { display: block; height: auto; transform: none !important; }
+      .panel { width: 100%; height: auto; min-height: 100vh; min-height: 100svh; padding: 120px 24px 80px; }
+      .panel__inner { opacity: 1; transform: none; }
+      .scroll-space, .dots, .hint { display: none; }
+    </style>
+  </noscript>
+</head>
+<body class="is-loading" data-panel="0">
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="prismGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e9d5ff"/>
+        <stop offset=".45" stop-color="#a855f7"/>
+        <stop offset="1" stop-color="#ff3b5c"/>
+      </linearGradient>
+      <symbol id="i-prism" viewBox="0 0 100 100">
+        <path d="M46 8 84 78H8Z" fill="url(#prismGrad)" stroke="#2e1065" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M46 8v70" stroke="#ffffff" stroke-opacity=".3" stroke-width="2.5"/>
+        <path d="M46 78h38" stroke="#1e0b2e" stroke-opacity=".35" stroke-width="4"/>
+        <g stroke-linecap="round" stroke-width="3">
+          <path d="M75 62 96 44" stroke="#e9d5ff" opacity=".85"/>
+          <path d="M75 62 96 56" stroke="#a855f7" opacity=".9"/>
+          <path d="M75 62 96 68" stroke="#ff3b5c" opacity=".9"/>
+        </g>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.13 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+      <symbol id="i-blur" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></symbol>
+      <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 15h10"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+      <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.37-.44.86-.61 1.25a18.3 18.3 0 0 0-5.48 0c-.18-.4-.41-.88-.62-1.25a.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01l.37.3a.08.08 0 0 1 0 .12 12.3 12.3 0 0 1-1.88.9.08.08 0 0 0-.04.1c.36.7.78 1.37 1.23 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .04-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.98 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></symbol>
+      <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21.5 4.5 2.5 12l5.5 1.8L19 6.5 9.5 15.5 9 21l3.5-3.5 5 3.5 4-16.5z"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.18 6.84 9.5.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="loader" id="loader">
+    <div class="loader__mark">
+      <svg viewBox="0 0 100 100"><use href="#i-prism"/></svg>
+      <span>PRISMA CLIENT</span>
+    </div>
+    <div class="loader__bar"><i></i></div>
+    <p class="loader__hint">LOADING CLIENT</p>
+  </div>
+
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="scene__sky"></div>
+    <div class="scene__sun"></div>
+    <div class="clouds">
+      <span class="cloud cloud--1"></span>
+      <span class="cloud cloud--2"></span>
+      <span class="cloud cloud--3"></span>
+      <span class="cloud cloud--4"></span>
+      <span class="cloud cloud--5"></span>
+    </div>
+    <svg class="scene__art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="islandA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c084fc"/>
+          <stop offset="1" stop-color="#7c3aed"/>
+        </linearGradient>
+        <linearGradient id="islandB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d8b4fe"/>
+          <stop offset="1" stop-color="#a855f7"/>
+        </linearGradient>
+        <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4c2f6b"/>
+          <stop offset=".18" stop-color="#33204a"/>
+          <stop offset="1" stop-color="#160c24"/>
+        </linearGradient>
+        <pattern id="spikesDown" width="40" height="34" patternUnits="userSpaceOnUse">
+          <path d="M0 0 L20 32 L40 0 Z" fill="url(#islandA)" stroke="#7c3aed" stroke-width="2"/>
+        </pattern>
+        <pattern id="spikesDownB" width="44" height="34" patternUnits="userSpaceOnUse">
+          <path d="M0 0 L22 32 L44 0 Z" fill="url(#islandB)" stroke="#a855f7" stroke-width="2"/>
+        </pattern>
+        <pattern id="spikesUp" width="36" height="28" patternUnits="userSpaceOnUse">
+          <path d="M0 28 L18 0 L36 28 Z" fill="url(#rock)" stroke="#160c24" stroke-width="2"/>
+        </pattern>
+      </defs>
+
+      <g class="art-islands">
+        <g class="island island--back">
+          <ellipse cx="300" cy="528" rx="215" ry="24" fill="#3b0764" opacity=".22"/>
+          <ellipse cx="300" cy="420" rx="255" ry="95" fill="url(#islandA)" stroke="#7c3aed" stroke-width="3"/>
+          <ellipse cx="290" cy="392" rx="190" ry="46" fill="#e9d5ff" opacity=".5"/>
+          <rect x="52" y="490" width="496" height="32" fill="url(#spikesDown)"/>
+          <path d="M120 452c10 40 40 68 86 82" fill="none" stroke="#a855f7" stroke-width="3" opacity=".45"/>
+        </g>
+        <g class="island island--front">
+          <ellipse cx="1335" cy="626" rx="252" ry="27" fill="#3b0764" opacity=".2"/>
+          <ellipse cx="1335" cy="500" rx="300" ry="105" fill="url(#islandB)" stroke="#a855f7" stroke-width="3"/>
+          <ellipse cx="1312" cy="468" rx="224" ry="52" fill="#f3e8ff" opacity=".5"/>
+          <rect x="1048" y="580" width="574" height="36" fill="url(#spikesDownB)"/>
+        </g>
+      </g>
+
+      <g class="art-terrain">
+        <rect x="0" y="700" width="1600" height="28" fill="url(#spikesUp)"/>
+        <rect x="0" y="726" width="1600" height="174" fill="url(#rock)"/>
+        <rect x="0" y="726" width="1600" height="9" fill="#7c5c96" opacity=".65"/>
+        <g stroke="#3b2a4d" stroke-width="2" opacity=".35">
+          <path d="M0 790h1600M0 856h1600M220 726v174M520 726v174M820 726v174M1120 726v174M1420 726v174"/>
+        </g>
+        <g class="block">
+          <rect x="46" y="556" width="196" height="146" rx="5" fill="#c084fc" stroke="#7c3aed" stroke-width="4"/>
+          <rect x="64" y="574" width="160" height="110" fill="none" stroke="#f3e8ff" stroke-width="3"/>
+          <path d="M104 574v110M144 574v110M184 574v110M64 611h160M64 648h160" stroke="#a855f7" stroke-width="2" opacity=".8"/>
+        </g>
+        <g class="entity tee" transform="translate(360 668)">
+          <ellipse cx="0" cy="28" rx="18" ry="5" fill="#0b0614" opacity=".18"/>
+          <circle cx="0" cy="0" r="16" fill="#f43f5e" stroke="#3b0764" stroke-width="2.5"/>
+          <circle cx="-5.5" cy="-2" r="2.4" fill="#140a24"/>
+          <circle cx="5.5" cy="-2" r="2.4" fill="#140a24"/>
+          <path d="M-5 5q5 5 10 0" fill="none" stroke="#140a24" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M-13 15h26" stroke="#3b0764" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g class="entity tee" transform="translate(1480 650) scale(.8)">
+          <ellipse cx="0" cy="28" rx="18" ry="5" fill="#0b0614" opacity=".16"/>
+          <circle cx="0" cy="0" r="16" fill="#a855f7" stroke="#5b21b6" stroke-width="2.5"/>
+          <circle cx="-5.5" cy="-2" r="2.4" fill="#1e0b2e"/>
+          <circle cx="5.5" cy="-2" r="2.4" fill="#1e0b2e"/>
+          <path d="M-5 5q5 5 10 0" fill="none" stroke="#1e0b2e" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M-13 15h26" stroke="#5b21b6" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <g class="entity art-float" fill="#fff" opacity=".85">
+        <path d="M520 250c-9-8-6-20 1-15 4 3 5 7 5 7s1-4 5-7c7-5 10 7 1 15l-6 6z" transform="rotate(-12 526 250)"/>
+        <path d="M1110 320c-7-6-5-15 1-11 3 2 4 5 4 5s1-3 4-5c6-4 8 5 1 11l-5 5z" opacity=".7"/>
+        <circle cx="700" cy="190" r="4"/>
+        <circle cx="980" cy="250" r="3" opacity=".7"/>
+        <circle cx="1230" cy="210" r="5" opacity=".5"/>
+      </g>
+    </svg>
+    <div class="scene__haze"></div>
+    <div class="scene__vignette"></div>
+    <div class="scene__dim"></div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#" data-goto="0" aria-label="Prisma Client — home">
+      <span class="nav__prism"><svg viewBox="0 0 100 100"><use href="#i-prism"/></svg></span>
+      <span class="nav__name">PC</span>
+    </a>
+    <span class="nav__divider"></span>
+    <nav class="nav__links" aria-label="Sections">
+      <button class="nav__link is-active" data-goto="0">Home</button>
+      <button class="nav__link" data-goto="1">Features</button>
+      <button class="nav__link" data-goto="2">Performance</button>
+      <button class="nav__link" data-goto="3">Safety</button>
+      <button class="nav__link" data-goto="4">Download</button>
+    </nav>
+    <span class="nav__divider nav__divider--right"></span>
+    <div class="socials" id="socials">
+      <button class="socials__btn" id="socialsBtn" aria-expanded="false" aria-controls="socialsMenu">
+        Socials <svg viewBox="0 0 24 24" class="icon"><use href="#i-chevron"/></svg>
+      </button>
+      <div class="socials__menu" id="socialsMenu" role="menu">
+        <a role="menuitem" href="https://discord.gg/bestclient" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon icon--fill"><use href="#i-discord"/></svg> Discord</a>
+        <a role="menuitem" href="https://t.me/bestddnet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon icon--fill"><use href="#i-telegram"/></svg> Telegram</a>
+        <a role="menuitem" href="https://github.com/BestProjectTeam/BestClient" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon icon--fill"><use href="#i-github"/></svg> GitHub</a>
+      </div>
+    </div>
+    <a class="nav__cta" data-goto="4">Download</a>
+    <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 24 24" class="icon"><use href="#i-menu"/></svg>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__head">
+      <span class="nav__prism"><svg viewBox="0 0 100 100"><use href="#i-prism"/></svg></span>
+      <strong>PRISMA CLIENT</strong>
+      <button class="mobile-menu__close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <nav aria-label="Mobile sections">
+      <button data-goto="0">Home</button>
+      <button data-goto="1">Features</button>
+      <button data-goto="2">Performance</button>
+      <button data-goto="3">Safety</button>
+      <button data-goto="4">Download</button>
+    </nav>
+    <div class="mobile-menu__socials">
+      <a href="https://discord.gg/bestclient" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" class="icon icon--fill"><use href="#i-discord"/></svg></a>
+      <a href="https://t.me/bestddnet" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" class="icon icon--fill"><use href="#i-telegram"/></svg></a>
+      <a href="https://github.com/BestProjectTeam/BestClient" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" class="icon icon--fill"><use href="#i-github"/></svg></a>
+    </div>
+  </div>
+
+  <main class="stage" id="stage">
+    <div class="track" id="track">
+
+      <section class="panel panel--hero is-active" data-panel="0" aria-labelledby="hero-title" style="--dy:0px">
+        <div class="panel__inner hero">
+          <div class="hero__badge"><span class="pulse-dot"></span> v2.2.2 — native voice chat is here</div>
+          <h1 class="logo" id="hero-title">
+            <svg class="logo__prism" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-prism"/></svg>
+            <span class="logo__word"><span class="logo__prisma">PRISMA</span><span class="logo__client">client</span></span>
+          </h1>
+          <p class="hero__tagline">The advanced <em>DDNet</em> client.</p>
+          <p class="hero__sub">Fast Practice, media in chat, native voice, a live HUD editor and 300+ settings. Built for players who want more — with zero cheat features.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/BestProjectTeam/BestClient/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" class="icon"><use href="#i-download"/></svg> Download for Windows
+            </a>
+            <button class="btn btn--ghost" data-goto="1">Explore features <svg viewBox="0 0 24 24" class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+          <ul class="hero__meta">
+            <li><svg viewBox="0 0 24 24" class="icon"><use href="#i-check"/></svg> Free forever</li>
+            <li><svg viewBox="0 0 24 24" class="icon"><use href="#i-monitor"/></svg> Windows only</li>
+            <li><svg viewBox="0 0 24 24" class="icon"><use href="#i-download"/></svg> ~28 MB</li>
+          </ul>
+          <div class="hero__scroll"><span>Scroll to explore</span><svg viewBox="0 0 24 24" class="icon"><use href="#i-chevron"/></svg></div>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="1" aria-labelledby="compare-title" style="--dy:-12px">
+        <div class="panel__inner">
+          <article class="card">
+            <div class="card__icon"><svg viewBox="0 0 24 24" class="icon"><use href="#i-zap"/></svg></div>
+            <header class="card__head">
+              <h2 id="compare-title">Everything in one client</h2>
+              <p>40+ features built for DDNet — no add-ons, no clutter.</p>
+            </header>
+            <div class="compare">
+              <div class="compare__row compare__row--win">
+                <span class="compare__logo compare__logo--bc">PC</span>
+                <div class="compare__main">
+                  <div class="compare__top">
+                    <span class="compare__name">Prisma Client</span>
+                    <span class="compare__count">40+ features</span>
+                  </div>
+                  <div class="compare__bar"><span style="--w:100%"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="chips">
+              <span><svg viewBox="0 0 24 24" class="icon"><use href="#i-settings"/></svg> HUD Editor</span>
+            </div>
+            <p class="card__note">Plus 300+ settings, music player, speedrun timer and more.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="2" aria-labelledby="perf-title" style="--dy:8px">
+        <div class="panel__inner">
+          <article class="card card--wide">
+            <div class="card__icon card__icon--red"><svg viewBox="0 0 24 24" class="icon"><use href="#i-gauge"/></svg></div>
+            <header class="card__head">
+              <h2 id="perf-title">Performance you can feel</h2>
+              <p>High FPS and low input lag, tuned out of the box.</p>
+            </header>
+            <div class="perf__stats">
+              <div class="stat"><span class="stat__icon"><svg viewBox="0 0 24 24" class="icon"><use href="#i-settings"/></svg></span><span>Lean renderer</span></div>
+              <div class="stat stat--red"><span class="stat__icon"><svg viewBox="0 0 24 24" class="icon"><use href="#i-gauge"/></svg></span><span>High FPS</span></div>
+              <div class="stat stat--rose"><span class="stat__icon"><svg viewBox="0 0 24 24" class="icon"><use href="#i-wifi"/></svg></span><span>Low input lag</span></div>
+            </div>
+            <div class="perf__body">
+              <div class="meter">
+                <span class="meter__label">Performance</span>
+                <strong class="meter__value">192</strong>
+                <span class="meter__unit">FPS</span>
+                <div class="meter__bar"><span style="width:80%"></span></div>
+                <div class="meter__row"><span>Input lag</span><b>8.5 ms</b></div>
+                <div class="meter__row"><span>Frame time</span><b>5.2 ms</b></div>
+                <p class="meter__note">Benchmark preview. Real performance depends on your hardware.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="3" aria-labelledby="safety-title" style="--dy:-6px">
+        <div class="panel__inner">
+          <article class="card">
+            <div class="card__icon"><svg viewBox="0 0 24 24" class="icon"><use href="#i-shield"/></svg></div>
+            <header class="card__head">
+              <h2 id="safety-title">Verified Features</h2>
+              <p>No cheat features, so there is no ban risk.</p>
+            </header>
+            <div class="review">
+              <span class="status-dot status-dot--rose"></span>
+              <div><strong>Pending admin review</strong><small>Not reviewed by server admins yet.</small></div>
+              <span class="tag tag--rose">Safety</span>
+            </div>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" class="icon"><use href="#i-check"/></svg> No aimbot, triggerbot or ESP</li>
+              <li><svg viewBox="0 0 24 24" class="icon"><use href="#i-check"/></svg> No server-side exploits</li>
+              <li><svg viewBox="0 0 24 24" class="icon"><use href="#i-check"/></svg> Open source &amp; auditable</li>
+              <li><svg viewBox="0 0 24 24" class="icon"><use href="#i-check"/></svg> Visual &amp; QoL tools only</li>
+            </ul>
+            <div class="safety__foot">
+              <div class="shield-badge"><strong>0</strong><span>cheats</span></div>
+              <p>Every feature is built to keep the game fair. Some servers may still treat visual mods differently — always read their rules.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="4" aria-labelledby="download-title" style="--dy:4px">
+        <div class="panel__inner">
+          <article class="card">
+            <div class="card__icon card__icon--red"><svg viewBox="0 0 24 24" class="icon"><use href="#i-download"/></svg></div>
+            <header class="card__head">
+              <h2 id="download-title">Download Prisma Client</h2>
+              <p>No installer nonsense. Download it, extract and play.</p>
+            </header>
+            <div class="platform">
+              <span class="platform__icon"><svg viewBox="0 0 24 24" class="icon"><use href="#i-monitor"/></svg></span>
+              <span class="platform__text"><strong>Windows 10 / 11</strong><small>64-bit build · .zip</small></span>
+              <span class="tag tag--violet">Windows only</span>
+            </div>
+            <a class="download__btn" id="downloadBtn" href="https://github.com/BestProjectTeam/BestClient/releases/latest" target="_blank" rel="noopener">
+              <span class="download__btn-icon"><svg viewBox="0 0 24 24" class="icon"><use href="#i-download"/></svg></span>
+              <span class="download__btn-text"><strong id="downloadLabel">Download for Windows</strong><small id="downloadMeta">v2.2.2 · 28.4 MB · .zip</small></span>
+              <svg viewBox="0 0 24 24" class="icon"><use href="#i-arrow"/></svg>
+            </a>
+            <div class="chips">
+              <span><svg viewBox="0 0 24 24" class="icon"><use href="#i-download"/></svg> Free forever</span>
+              <span><svg viewBox="0 0 24 24" class="icon"><use href="#i-check"/></svg> Easy install</span>
+              <span><svg viewBox="0 0 24 24" class="icon"><use href="#i-zap"/></svg> Auto-update</span>
+            </div>
+            <div class="download__foot">
+              <div><span>REQUIREMENTS</span><p id="requirements">Windows 10/11 · 4 GB RAM · OpenGL 3.3</p></div>
+              <div class="download__links">
+                <a href="https://github.com/BestProjectTeam/BestClient/releases" target="_blank" rel="noopener">Changelog</a>
+                <a href="https://github.com/BestProjectTeam/BestClient" target="_blank" rel="noopener">Source</a>
+              </div>
+            </div>
+            <p class="download__note">No installer. Extract and play. SHA-256: 9f2c4a…a71d</p>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="scroll-space" id="scrollSpace" aria-hidden="true"></div>
+
+  <aside class="dots" aria-label="Section navigation">
+    <button class="dot is-active" data-goto="0" aria-label="Home"><span>Home</span></button>
+    <button class="dot" data-goto="1" aria-label="Features"><span>Features</span></button>
+    <button class="dot" data-goto="2" aria-label="Performance"><span>Performance</span></button>
+    <button class="dot" data-goto="3" aria-label="Safety"><span>Safety</span></button>
+    <button class="dot" data-goto="4" aria-label="Download"><span>Download</span></button>
+  </aside>
+
+  <div class="corner-credit">
+    <span class="corner-credit__avatar"><svg viewBox="0 0 100 100"><use href="#i-prism"/></svg></span>
+    <span class="corner-credit__text"><small>Prisma Client</small><strong>DDNet · Windows</strong></span>
+  </div>
+
+  <div class="hint"><kbd>F6</kbd><span>toggle entities</span></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
