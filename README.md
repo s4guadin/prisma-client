@@ -20,7 +20,7 @@ Para usar outra porta: `powershell -ExecutionPolicy Bypass -File tools\serve.ps1
 
 Ou qualquer outro servidor estático (`python -m http.server`, `npx serve`, extensão Live Server do VS Code…).
 
-> Dica: `index.html?panel=2` abre direto no painel de Performance (0–4).
+> Dica: `index.html?panel=2` abre direto no painel de Performance (0–3).
 
 ## Estrutura
 
@@ -35,14 +35,13 @@ preview/              # capturas: prisma-home.png e prisma-download.png
 
 ## Seções
 
-A página é uma faixa horizontal de 5 painéis controlada pela rolagem vertical (desktop) —
+A página é uma faixa horizontal de 4 painéis controlada pela rolagem vertical (desktop) —
 no mobile ela vira rolagem vertical normal:
 
 1. **Hero** — logo, tagline, CTAs e meta.
 2. **Features** — recursos do Prisma Client em destaque.
 3. **Performance** — stats e medidor de FPS/input lag.
-4. **Safety** — checklist "zero cheats".
-5. **Download** — build exclusivo para Windows e botão de download.
+4. **Download** — build exclusivo para Windows e botão de download.
 
 ## Interações
 

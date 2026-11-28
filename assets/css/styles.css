@@ -939,7 +939,6 @@ body:not([data-panel="0"]) .hero__scroll { opacity: 0; }
 }
 
 .tag--violet { border: 1px solid rgba(168, 85, 247, 0.32); color: var(--violet); background: rgba(168, 85, 247, 0.12); }
-.tag--rose { border: 1px solid rgba(255, 143, 163, 0.3); color: var(--rose); background: rgba(255, 143, 163, 0.1); }
 
 /* ============================== Performance ============================== */
 
@@ -1029,75 +1028,6 @@ body:not([data-panel="0"]) .hero__scroll { opacity: 0; }
 
 .meter__row b { color: rgba(255, 255, 255, 0.82); font-weight: 700; }
 .meter__note { margin: 7px 0 0; color: rgba(255, 255, 255, 0.27); font-size: 0.55rem; line-height: 1.45; }
-
-/* ============================== Safety ============================== */
-
-.review {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  padding: 13px 15px;
-  border: 1px solid rgba(255, 143, 163, 0.2);
-  border-radius: 14px;
-  background: rgba(255, 143, 163, 0.055);
-}
-
-.status-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; }
-.status-dot--rose { background: var(--rose); box-shadow: 0 0 0 4px rgba(255, 143, 163, 0.12), 0 0 14px rgba(255, 143, 163, 0.5); }
-.review strong { display: block; font-size: 0.84rem; }
-.review small { color: rgba(255, 255, 255, 0.4); font-size: 0.68rem; }
-.review .tag { margin-left: auto; }
-
-.checks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.checks li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.76rem;
-  background: rgba(255, 255, 255, 0.024);
-}
-
-.checks .icon { flex: none; width: 14px; height: 14px; color: var(--violet); }
-
-.safety__foot {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.shield-badge {
-  display: flex;
-  flex: none;
-  width: 74px;
-  height: 74px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.16), rgba(168, 85, 247, 0.02));
-  box-shadow: 0 0 30px rgba(168, 85, 247, 0.12);
-}
-
-.shield-badge strong { color: var(--violet); font-family: var(--font-display); font-size: 1.4rem; line-height: 1; }
-.shield-badge span { color: rgba(255, 255, 255, 0.5); font-size: 0.52rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-.safety__foot p { margin: 0; color: rgba(255, 255, 255, 0.45); font-size: 0.74rem; line-height: 1.5; }
 
 /* ============================== Download ============================== */
 
@@ -1376,12 +1306,6 @@ body.entities-off .hint kbd { color: rgba(255, 255, 255, 0.3); }
   .stat { padding: 10px 5px; gap: 5px; }
   .stat__icon { width: 32px; height: 32px; border-radius: 9px; }
   .stat > span:last-child { font-size: 0.6rem; }
-  .checks { grid-template-columns: 1fr; }
-  .review { flex-wrap: wrap; }
-  .review .tag { margin-left: 21px; }
-  .safety__foot { align-items: flex-start; }
-  .shield-badge { width: 62px; height: 62px; }
-
   .download__foot { flex-direction: column; }
   .chips span { font-size: 0.62rem; padding: 6px 10px; }
 
