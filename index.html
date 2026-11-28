@@ -83,87 +83,26 @@
   </div>
 
   <div class="scene" id="scene" aria-hidden="true">
+    <div class="scene__photo"></div>
     <div class="scene__sky"></div>
     <div class="scene__sun"></div>
-    <div class="clouds">
-      <span class="cloud cloud--1"></span>
-      <span class="cloud cloud--2"></span>
-      <span class="cloud cloud--3"></span>
-      <span class="cloud cloud--4"></span>
-      <span class="cloud cloud--5"></span>
-    </div>
     <svg class="scene__art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <linearGradient id="islandA" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#c084fc"/>
-          <stop offset="1" stop-color="#7c3aed"/>
-        </linearGradient>
-        <linearGradient id="islandB" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#d8b4fe"/>
-          <stop offset="1" stop-color="#a855f7"/>
-        </linearGradient>
-        <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#4c2f6b"/>
-          <stop offset=".18" stop-color="#33204a"/>
-          <stop offset="1" stop-color="#160c24"/>
-        </linearGradient>
-        <pattern id="spikesDown" width="40" height="34" patternUnits="userSpaceOnUse">
-          <path d="M0 0 L20 32 L40 0 Z" fill="url(#islandA)" stroke="#7c3aed" stroke-width="2"/>
-        </pattern>
-        <pattern id="spikesDownB" width="44" height="34" patternUnits="userSpaceOnUse">
-          <path d="M0 0 L22 32 L44 0 Z" fill="url(#islandB)" stroke="#a855f7" stroke-width="2"/>
-        </pattern>
-        <pattern id="spikesUp" width="36" height="28" patternUnits="userSpaceOnUse">
-          <path d="M0 28 L18 0 L36 28 Z" fill="url(#rock)" stroke="#160c24" stroke-width="2"/>
-        </pattern>
-      </defs>
-
-      <g class="art-islands">
-        <g class="island island--back">
-          <ellipse cx="300" cy="528" rx="215" ry="24" fill="#3b0764" opacity=".22"/>
-          <ellipse cx="300" cy="420" rx="255" ry="95" fill="url(#islandA)" stroke="#7c3aed" stroke-width="3"/>
-          <ellipse cx="290" cy="392" rx="190" ry="46" fill="#e9d5ff" opacity=".5"/>
-          <rect x="52" y="490" width="496" height="32" fill="url(#spikesDown)"/>
-          <path d="M120 452c10 40 40 68 86 82" fill="none" stroke="#a855f7" stroke-width="3" opacity=".45"/>
-        </g>
-        <g class="island island--front">
-          <ellipse cx="1335" cy="626" rx="252" ry="27" fill="#3b0764" opacity=".2"/>
-          <ellipse cx="1335" cy="500" rx="300" ry="105" fill="url(#islandB)" stroke="#a855f7" stroke-width="3"/>
-          <ellipse cx="1312" cy="468" rx="224" ry="52" fill="#f3e8ff" opacity=".5"/>
-          <rect x="1048" y="580" width="574" height="36" fill="url(#spikesDownB)"/>
-        </g>
+      <g class="entity tee" transform="translate(360 668)">
+        <ellipse cx="0" cy="28" rx="18" ry="5" fill="#0b0614" opacity=".18"/>
+        <circle cx="0" cy="0" r="16" fill="#f43f5e" stroke="#3b0764" stroke-width="2.5"/>
+        <circle cx="-5.5" cy="-2" r="2.4" fill="#140a24"/>
+        <circle cx="5.5" cy="-2" r="2.4" fill="#140a24"/>
+        <path d="M-5 5q5 5 10 0" fill="none" stroke="#140a24" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M-13 15h26" stroke="#3b0764" stroke-width="2.5" stroke-linecap="round"/>
       </g>
-
-      <g class="art-terrain">
-        <rect x="0" y="700" width="1600" height="28" fill="url(#spikesUp)"/>
-        <rect x="0" y="726" width="1600" height="174" fill="url(#rock)"/>
-        <rect x="0" y="726" width="1600" height="9" fill="#7c5c96" opacity=".65"/>
-        <g stroke="#3b2a4d" stroke-width="2" opacity=".35">
-          <path d="M0 790h1600M0 856h1600M220 726v174M520 726v174M820 726v174M1120 726v174M1420 726v174"/>
-        </g>
-        <g class="block">
-          <rect x="46" y="556" width="196" height="146" rx="5" fill="#c084fc" stroke="#7c3aed" stroke-width="4"/>
-          <rect x="64" y="574" width="160" height="110" fill="none" stroke="#f3e8ff" stroke-width="3"/>
-          <path d="M104 574v110M144 574v110M184 574v110M64 611h160M64 648h160" stroke="#a855f7" stroke-width="2" opacity=".8"/>
-        </g>
-        <g class="entity tee" transform="translate(360 668)">
-          <ellipse cx="0" cy="28" rx="18" ry="5" fill="#0b0614" opacity=".18"/>
-          <circle cx="0" cy="0" r="16" fill="#f43f5e" stroke="#3b0764" stroke-width="2.5"/>
-          <circle cx="-5.5" cy="-2" r="2.4" fill="#140a24"/>
-          <circle cx="5.5" cy="-2" r="2.4" fill="#140a24"/>
-          <path d="M-5 5q5 5 10 0" fill="none" stroke="#140a24" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M-13 15h26" stroke="#3b0764" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-        <g class="entity tee" transform="translate(1480 650) scale(.8)">
-          <ellipse cx="0" cy="28" rx="18" ry="5" fill="#0b0614" opacity=".16"/>
-          <circle cx="0" cy="0" r="16" fill="#a855f7" stroke="#5b21b6" stroke-width="2.5"/>
-          <circle cx="-5.5" cy="-2" r="2.4" fill="#1e0b2e"/>
-          <circle cx="5.5" cy="-2" r="2.4" fill="#1e0b2e"/>
-          <path d="M-5 5q5 5 10 0" fill="none" stroke="#1e0b2e" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M-13 15h26" stroke="#5b21b6" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
+      <g class="entity tee" transform="translate(1380 700) scale(.8)">
+        <ellipse cx="0" cy="28" rx="18" ry="5" fill="#0b0614" opacity=".16"/>
+        <circle cx="0" cy="0" r="16" fill="#a855f7" stroke="#5b21b6" stroke-width="2.5"/>
+        <circle cx="-5.5" cy="-2" r="2.4" fill="#1e0b2e"/>
+        <circle cx="5.5" cy="-2" r="2.4" fill="#1e0b2e"/>
+        <path d="M-5 5q5 5 10 0" fill="none" stroke="#1e0b2e" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M-13 15h26" stroke="#5b21b6" stroke-width="2.5" stroke-linecap="round"/>
       </g>
-
       <g class="entity art-float" fill="#fff" opacity=".85">
         <path d="M520 250c-9-8-6-20 1-15 4 3 5 7 5 7s1-4 5-7c7-5 10 7 1 15l-6 6z" transform="rotate(-12 526 250)"/>
         <path d="M1110 320c-7-6-5-15 1-11 3 2 4 5 4 5s1-3 4-5c6-4 8 5 1 11l-5 5z" opacity=".7"/>

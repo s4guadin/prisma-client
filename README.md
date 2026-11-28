@@ -25,11 +25,12 @@ Ou qualquer outro servidor estático (`python -m http.server`, `npx serve`, exte
 ## Estrutura
 
 ```
-index.html            # marcação completa + SVGs inline (logo, mapa, ícones)
-assets/css/styles.css # design system, cena animada, painéis, responsivo
+index.html            # marcação completa + ícones SVG inline
+assets/css/styles.css # design system, cena, painéis, responsivo
 assets/js/main.js     # navegação horizontal, interações e easter eggs
 assets/img/prisma-logo.png  # logo completa do hero (PNG transparente)
 assets/img/prisma-mark.png  # marca do prisma usada no favicon
+assets/img/map-bg.png       # fundo do mapa (desfocado via CSS)
 assets/img/og-cover.svg
 tools/serve.ps1       # servidor estático simples (HttpListener) para testes
 preview/              # capturas: prisma-home.png e prisma-download.png
@@ -49,7 +50,7 @@ no mobile ela vira rolagem vertical normal:
 
 - Rolagem vertical → movimento horizontal com interpolação (lerp), parallax da cena e escurecimento progressivo.
 - Teclado: `←` `→` `Home` `End` navegam entre painéis; `Esc` fecha menus.
-- **F6** alterna as "entidades" do mapa (tees, corações, blocos) com toast — easter egg.
+- **F6** alterna as "entidades" do mapa (tees e corações) com toast — easter egg.
 - Spotlight que segue o mouse e parallax da cena conforme o ponteiro.
 - Suporte a `prefers-reduced-motion` (desliga animações e lerp).
 
@@ -63,10 +64,11 @@ no mobile ela vira rolagem vertical normal:
 | Números de FPS/lag | medidor no card de Performance em `index.html` |
 | Build/requisitos de download | card de Download em `index.html` (`.platform`) |
 | Links de comunidade | menu *Socials* e rodapé de download em `index.html` |
-| Mapa de fundo | SVG `.scene__art` em `index.html` (ilhas, espinhos, tees) |
+| Fundo do mapa / blur | `assets/img/map-bg.png` e `.scene__photo` em `styles.css` |
+| Entidades do fundo | SVG `.scene__art` em `index.html` (tees e corações) |
 
 ## Notas
 
 - Fontes Montserrat/Montserrat Alternates via Google Fonts (com fallback de sistema).
 - Versões/sizes exibidos são fictícios; os links apontam para a comunidade/releases reais do BestClient (não existe comunidade oficial "Prisma Client").
-- Logo: prisma em SVG inline, com gradiente roxo → vermelho; o favicon e o `og-cover.svg` usam o mesmo símbolo.
+- Logo do hero: `assets/img/prisma-logo.png` com fundo transparente; o favicon usa `assets/img/prisma-mark.png` e o `og-cover.svg` mantém o símbolo vetorial.

@@ -152,15 +152,30 @@ button {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #0b0614, #4c1d95 62%, #9f1239);
+  background: #0b0614;
+}
+
+.scene__photo {
+  position: absolute;
+  inset: -6%;
+  background: url("../img/map-bg.png") center / cover no-repeat;
+  filter: blur(3px) brightness(0.62) saturate(1.15);
+  transform: scale(1.04);
 }
 
 .scene__sky {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(110% 80% at 78% 6%, rgba(233, 213, 255, 0.38) 0%, rgba(233, 213, 255, 0) 42%),
-    linear-gradient(180deg, #0b0614 0%, #2e1065 32%, #6b21a8 58%, #9f1239 80%, #ff3b5c 100%);
+    radial-gradient(110% 80% at 78% 6%, rgba(233, 213, 255, 0.26) 0%, rgba(233, 213, 255, 0) 42%),
+    linear-gradient(
+      180deg,
+      rgba(11, 6, 20, 0.88) 0%,
+      rgba(46, 16, 101, 0.74) 32%,
+      rgba(107, 33, 168, 0.56) 58%,
+      rgba(159, 18, 57, 0.56) 80%,
+      rgba(255, 59, 92, 0.36) 100%
+    );
 }
 
 .scene__sun {
@@ -172,48 +187,7 @@ button {
   border-radius: 50%;
   background: radial-gradient(circle, #fff0f5 0%, rgba(255, 143, 163, 0.42) 32%, rgba(168, 85, 247, 0) 70%);
   filter: blur(8px);
-  opacity: 0.6;
-}
-
-.clouds {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--p, 0) * -34px), 0);
-  transition: transform 0.25s linear;
-}
-
-.cloud {
-  position: absolute;
-  height: 54px;
-  border-radius: 999px;
-  background: rgba(233, 213, 255, 0.62);
-  filter: blur(12px);
-  opacity: 0.7;
-  animation: drift linear infinite;
-}
-
-.cloud::before,
-.cloud::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: inherit;
-}
-
-.cloud::before { width: 110px; height: 110px; left: 34px; top: -56px; }
-.cloud::after { width: 76px; height: 76px; right: 30px; top: -34px; }
-
-.cloud--1 { top: 16%; left: -16%; width: 230px; animation-duration: 78s; }
-.cloud--2 { top: 30%; left: -10%; width: 170px; height: 44px; opacity: 0.5; animation-duration: 96s; animation-delay: -30s; }
-.cloud--3 { top: 9%; left: -22%; width: 300px; height: 62px; opacity: 0.4; filter: blur(18px); animation-duration: 120s; animation-delay: -60s; }
-.cloud--4 { top: 42%; left: -14%; width: 140px; height: 36px; opacity: 0.35; animation-duration: 88s; animation-delay: -20s; }
-.cloud--5 { top: 24%; left: -18%; width: 260px; height: 56px; opacity: 0.55; animation-duration: 106s; animation-delay: -75s; }
-
-@keyframes drift {
-  from { transform: translateX(-10vw); }
-  to { transform: translateX(130vw); }
+  opacity: 0.45;
 }
 
 .scene__art {
@@ -1255,10 +1229,8 @@ body.entities-off .hint kbd { color: rgba(255, 255, 255, 0.3); }
     transition-duration: 0.01ms !important;
   }
 
-  .cloud { animation: none; opacity: 0.5; }
   .panel__inner { opacity: 1; transform: none; }
-  .scene__art,
-  .clouds { transform: none; }
+  .scene__art { transform: none; }
 }
 
 
