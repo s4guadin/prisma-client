@@ -606,37 +606,6 @@ button {
   pointer-events: none;
 }
 
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: clamp(18px, 3vh, 30px);
-  padding: 7px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 999px;
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  background: rgba(10, 10, 12, 0.5);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(16px);
-}
-
-.pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--violet);
-  box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.5);
-  animation: pulse 2.2s infinite;
-}
-
-@keyframes pulse {
-  70% { box-shadow: 0 0 0 10px rgba(168, 85, 247, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
-}
-
 .logo {
   display: flex;
   align-items: center;
@@ -697,7 +666,7 @@ button {
 }
 
 .hero__tagline {
-  margin: 0 0 8px;
+  margin: 0 0 clamp(20px, 3vh, 30px);
   color: #fff;
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 1.8vw, 1.5rem);
@@ -706,15 +675,6 @@ button {
 }
 
 .hero__tagline em { color: var(--violet); font-style: normal; text-shadow: 0 0 20px rgba(168, 85, 247, 0.45), 0 2px 6px rgba(30, 50, 0, 0.4); }
-
-.hero__sub {
-  max-width: 640px;
-  margin: 0 0 clamp(20px, 3vh, 30px);
-  color: rgba(255, 255, 255, 0.82);
-  font-size: clamp(0.82rem, 1.05vw, 1rem);
-  line-height: 1.62;
-  text-shadow: 0 1px 4px rgba(60, 10, 20, 0.55), 0 6px 18px rgba(60, 10, 20, 0.4);
-}
 
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
@@ -856,13 +816,6 @@ body:not([data-panel="0"]) .hero__scroll { opacity: 0; }
 }
 
 .card__head p { margin: 0; color: rgba(255, 255, 255, 0.5); font-size: clamp(0.88rem, 1.1vw, 1.02rem); }
-
-.card__note {
-  margin: 16px 0 0;
-  color: rgba(255, 255, 255, 0.28);
-  font-size: 0.64rem;
-  text-align: center;
-}
 
 /* ============================== Comparison ============================== */
 
@@ -1282,7 +1235,6 @@ body.entities-off .hint kbd { color: rgba(255, 255, 255, 0.3); }
   .logo__prisma { font-size: clamp(50px, 15.5vw, 120px); }
   .logo__prism { width: clamp(44px, 12vw, 100px); }
   .logo__client { font-size: clamp(22px, 5.4vw, 34px); }
-  .hero__sub { max-width: 92%; }
 
   .meter__value { font-size: 46px; }
   .meter__bar { max-width: 320px; }
@@ -1310,7 +1262,6 @@ body.entities-off .hint kbd { color: rgba(255, 255, 255, 0.3); }
   .chips span { font-size: 0.62rem; padding: 6px 10px; }
 
   .hero__meta { gap: 5px 12px; font-size: 0.58rem; }
-  .hero__badge { font-size: 0.62rem; }
   .hero__actions { width: 100%; flex-direction: column; }
   .hero__actions .btn { width: 100%; }
   .corner-credit__text strong { font-size: 0.62rem; }
@@ -1318,7 +1269,6 @@ body.entities-off .hint kbd { color: rgba(255, 255, 255, 0.3); }
 
 @media (max-height: 720px) and (min-width: 901px) {
   .panel { padding-top: calc(var(--nav-h) + 24px); padding-bottom: 58px; }
-  .hero__badge { margin-bottom: 12px; }
   .logo { margin-bottom: 6px; }
   .hero__scroll { display: none; }
   .card { padding: 24px 32px; }
